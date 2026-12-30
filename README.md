@@ -192,7 +192,7 @@ Updating the image never changes the OpenTTD release of your servers. Every serv
 | `ADMIN_PASSWORD` | *(empty)* | Optional bootstrap admin password |
 | `TRUSTED_PROXIES` | *(empty)* | Reverse proxy IPs/CIDRs trusted for `X-Forwarded-For` (e.g. behind Nginx/Traefik) |
 | `DISABLE_UPDATE_CHECK` | `false` | Set to `true` to disable GitHub release checks |
-| `ARM64_BUILDS_REPO` | *(empty)* | Optional GitHub `owner/repo` hosting the `arm64-builds` release for `linux/arm64` OpenTTD/JGRPP downloads; empty falls back to the build-time repo (`petrleocompel/openttd-server-manager` for this fork's image; `siupahc/openttd-server-manager` has the same builds) |
+| `ARM64_BUILDS_REPO` | *(empty)* | Optional GitHub `owner/repo` hosting the `arm64-builds` release for `linux/arm64` OpenTTD/JGRPP downloads; empty falls back to the build-time repo. For this fork's image that is `petrleocompel/openttd-server-manager`, whose ARM64 build workflow is off by default: on `linux/arm64`, set this to `siupahc/openttd-server-manager` to download other versions than the bundled one |
 | `GITHUB_TOKEN` | *(empty)* | Optional GitHub token for JGRPP and ARM64 release lookups and update checks. Raises the API rate limit from 60 to 5000 requests/hour; no scopes needed for public repositories |
 | `OPENTTD_BIN` | `/usr/local/bin/openttd` | Path to the default OpenTTD binary |
 | `OPENTTD_BUNDLED_DIR` | `/opt/openttd` | Directory of the OpenTTD release bundled in the image, copied into `/data/shared/openttd/<version>/` on startup when it is the release of `OPENTTD_BIN`; empty disables it |
