@@ -190,12 +190,16 @@ ENV LISTEN_ADDR=:8979 \
     OPENTTD_BUNDLED_DIR=/opt/openttd \
     PORT_RANGE_START=3979 \
     PORT_RANGE_END=3999 \
+    ADMIN_PORT_RANGE_START=14000 \
+    ADMIN_PORT_RANGE_END=14999 \
     LOG_LEVEL=info
 
 USER openttd
 WORKDIR /data
 VOLUME ["/data"]
 
+# The admin ports (ADMIN_PORT_RANGE_START..END) are left out on purpose: they
+# give full control over a game and are only published by who needs them.
 EXPOSE 8979/tcp 3979-3999/tcp 3979-3999/udp
 
 # The port follows LISTEN_ADDR (8979 by default).
